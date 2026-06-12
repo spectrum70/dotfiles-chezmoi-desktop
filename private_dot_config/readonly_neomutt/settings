@@ -1,0 +1,37 @@
+# set editor to neovim
+set editor = "nano"
+
+set my_name = "Angelo Dureghello"
+set imap_check_subscribed
+
+auto_view text/plain
+
+set sleep_time = 0
+set smart_wrap
+set ssl_verify_host = no
+set ssl_verify_dates = no
+set envelope_from
+set move = no
+set edit_headers         # show headers when composing
+set fast_reply           # skip to compose when replying
+set reply_to             # reply to Reply to: field
+unset confirmappend      # don't ask, just do!
+set quit                 # don't ask, just do!!
+set timeout = 10
+set mail_check = 60
+set sort = threads
+set charset = "utf-8"
+set arrow_cursor = "no"  # Change `color indicator` depending 
+
+
+# set header_cache = "~/.cache/mutt"
+set message_cachedir = "~/.cache/mutt"
+set date_format = "%d.%m.%Y %H:%M"
+set sort = threads
+set include 
+set use_from = yes
+unset use_domain
+
+set signature="~/.signature"
+
+set index_format=" %Z %{%b %d %I:%M} %-22.22L %<g?✿& > %s"

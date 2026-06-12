@@ -1,0 +1,12 @@
+# general settings for imap, disable with notmuch
+#source ~/.config/neomutt/settings
+
+source ~/.config/neomutt/settings-notmuch
+source ~/.config/neomutt/bindings
+source ~/.config/neomutt/colors
+
+# other settings for imap, disable with notmuch
+# source ~/.config/neomutt/accounts/baylibre
+# folder-hook $folder 'source ~/.config/neomutt/accounts/baylibre'
+
+subscribe linux-iio@vger.kernel.org

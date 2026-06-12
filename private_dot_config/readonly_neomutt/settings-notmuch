@@ -1,0 +1,71 @@
+# set editor to neovim
+set editor = "nano"
+
+set my_name = "Angelo Dureghello"
+auto_view text/plain
+set smart_wrap
+
+set ssl_verify_host = no
+set ssl_verify_dates = no
+set envelope_from
+set move = no
+set edit_headers         # show headers when composing
+set fast_reply           # skip to compose when replying
+set reply_to             # reply to Reply to: field
+unset confirmappend      # don't ask, just do!
+set quit                 # don't ask, just do!!
+set charset = "utf-8"
+set arrow_cursor = "no"  # Change `color indicator` depending
+
+set index_format=" %Z %{%b %d %I:%M} %-22.22L %<GF?%GF&%<GT?%GT&%<GD?%GD&  >>>%s"
+
+
+# Enable threading by default
+set use_threads = yes
+
+# Sort threads by the date of the latest message in the conversation
+# This ensures active conversations float to the top of your inbox
+set sort = threads
+set sort_aux = date
+
+# 1. Force operations to apply to all tagged messages automatically
+set auto_tag = no
+
+# Engine to use
+set mbox_type = "Maildir"
+set folder = "/home/angelo/mailbox-baylibre"
+
+# Enable Notmuch features
+set nm_default_uri = "notmuch:///home/angelo/mailbox-baylibre"
+set virtual_spoolfile
+
+# Define your default Virtual Mailboxes (dynamic folders)
+virtual-mailboxes "Inbox" "notmuch://?query=tag:inbox and not tag:deleted"
+virtual-mailboxes "Unread" "notmuch://?query=tag:unread and not tag:deleted"
+virtual-mailboxes "Flagged" "notmuch://?query=tag:flagged"
+
+# Custom Keyboard Shortcuts for Notmuch
+# Press 'X' to search your entire archive globally
+macro index X "<vfolder-from-query>" "Search mail with Notmuch"
+
+# Sync lieer
+macro index $ "<shell-escape>~/.local/bin/sync-mail.sh<enter>" "Sync Gmail and Notmuch"
+
+# Start in neomutt mailbox
+set spoolfile = "notmuch://?query=tag:inbox and not tag:deleted"
+
+# 2. Multi-Archive: Works flawlessly on 1 email OR 100 tagged emails
+macro index a ";<modify-labels-then-hide>-inbox\n<sync-mailbox>" "Archive selected message(s)"
+macro pager a "<modify-labels-then-hide>-inbox\n<sync-mailbox>" "Archive current message"
+
+# 3. Multi-Delete: Works flawlessly on 1 email OR 100 tagged emails
+macro index d ";<modify-labels-then-hide>-inbox -unread +deleted\n<sync-mailbox>" "Delete selected message(s)"
+macro pager d "<modify-labels-then-hide>-inbox -unread +deleted\n<sync-mailbox>" "Delete current message"
+
+# Press 'u' to UNDO/RESTORE an accidentally archived or deleted message
+macro index u "<modify-labels>+inbox -deleted<enter>" "Restore to Inbox"
+macro pager u "<modify-labels>+inbox -deleted<enter>" "Restore to Inbox"
+
+# Use lieer to instantly transmit outbound emails through the Gmail API
+set sendmail = "gmi send -t -C /home/angelo/mailbox-baylibre"
+

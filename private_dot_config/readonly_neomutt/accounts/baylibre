@@ -1,0 +1,29 @@
+# vim: filetype=muttrc
+unmailboxes *
+
+# in/out mail servers
+set realname = "Angelo Dureghello"
+set imap_pass = "onznhjynduhbjbhs"
+set smtp_url = "smtps://adureghello@baylibre.com@smtp.gmail.com"
+set smtp_pass = "onznhjynduhbjbhs"
+set folder = "imaps://adureghello@baylibre.com@imap.gmail.com:993"
+set spoolfile = "+INBOX"
+
+set from = "adureghello@baylibre.com"
+set envelope_from
+set use_from = "yes"
+set trash = "+%5BGmail%5D/Trash"
+set postponed = "+%5BGmail%5D/Drafts"
+# Sent
+set record = "+%5BGmail%5D/Sent%20Mail"
+
+set mail_check = 30
+
+# Allow Mutt to open a new IMAP connection automatically.
+unset imap_passive
+
+# Keep the IMAP connection alive by polling intermittently (time in seconds).
+set imap_keepalive = 300
+
+## Hook -- IMPORTANT!
+account-hook $folder "set imap_pass=onznhjynduhbjbhs"

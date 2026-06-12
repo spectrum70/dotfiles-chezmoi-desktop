@@ -1,0 +1,24 @@
+unbind pager <up>
+unbind pager <down>
+
+bind pager <up> previous-line
+bind pager <down> next-line
+
+unbind index <f5>
+unbind index <f6>
+unbind index <f7>
+
+tag-formats "inbox" "" "unread" "" "sent" "" "draft" "" "flagged" "" "replied" "" "signed" "" "encrypted" ""
+
+tag-formats "flower" "GF" \
+            "done"   "GT" \
+            "hot"   "GD"
+
+# Tag messages, x = done t = todo i = important
+macro index <f5> "<modify-labels>!flower\n" "Toggle flower tag"
+macro index <f6> "<modify-labels>!done\n" "Toggle done tag"
+macro index <f7> "<modify-labels>!hot\n" "Toggle hot tag"
+
+tag-transforms "flower" "✿ "
+tag-transforms "done" "❇️
+tag-transforms "hot" "🔥"
