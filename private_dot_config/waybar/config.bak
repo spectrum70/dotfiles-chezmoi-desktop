@@ -1,0 +1,108 @@
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 24, // Waybar height (to be removed for auto height)
+    "spacing": 0,
+    // "width": 1280, // Waybar width
+    // Choose the order of the modules
+    "modules-left": ["wlr/workspaces", "wlr/taskbar"],
+    "modules-center": [],
+    "modules-right": ["custom/alsa", "network", "cpu", "memory", "disk", "temperature", "keyboard-state", "clock", "tray"],
+    // Modules configuration
+    "wlr/workspaces": {
+        "format": "{name}: {icon}",
+        "format-icons": {
+                "1": "",
+                "2": "",
+                "3": "",
+                "4": "",
+                "5": "",
+                "focused": "",
+                "default": ""
+        },
+        "sort-by-number": true
+    },
+    "wlr/taskbar": {
+	"format": "{icon} {app_id}",
+	"icon-size": 14,
+	"active-first": "true",
+	"on-click": "minimize-raise",
+	"on-click-left": "activate",
+	"on-click-right": "close",
+    },
+    //"sway/mode": {
+    //    "format": "<span style=\"italic\">{}</span>"
+    //},
+    "tray": {
+        "icon-size": 16,
+        "spacing": 2,
+    },
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 1,
+	"format": "{:%Y-%m-%d %H:%M:%S}",
+    },
+    "keyboard-state": {
+        "device-path": "/dev/input/by-id/usb-Logitech_USB_Receiver-if02-event-mouse",
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": " ",
+            "unlocked": " ",
+        }
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "disk": {
+	"interval": 30,
+	"format": "Only {percentage_free}% remaining on {path}",
+	"path": "/"
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "custom/alsa": {
+	"format": "{} ",
+	"interval": 1,
+        "exec": "~/.config/waybar/scripts/alsa.sh",
+        // "scroll-step": 1, // %, can be a float
+        //"format-bluetooth": "{volume}% {icon} {format_source}",
+        //"format-bluetooth-muted": " {icon} {format_source}",
+        //"format-muted": " {format_source}",
+        //"format-source": "{volume}% ",
+        //"format-source-muted": "",
+        //"format-icons": {
+        //    "headphone": "",
+        //    "hands-free": "",
+        //    "headset": "",
+        //    "phone": "",
+        //    "portable": "",
+        //    "car": "",
+        //    "default": ["", "", ""]
+        //},
+	"on-click": "amixer set Master toggle",
+	"on-click-right": "gnome-alsamixer",
+	"on-scroll-up": "amixer set Master 2%+",
+	"on-scroll-down": "amixer set Master 2%-",
+    },
+}
+

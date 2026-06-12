@@ -1,0 +1,208 @@
+{
+    "layer": "top",
+    "height": 16, // Waybar height (to be removed for auto height)
+    "spacing": 0,
+    "modules-left": ["wlr/taskbar"],
+    "modules-right": [
+        "custom/init",
+        "idle_inhibitor",
+        "backlight",
+        "battery",
+        "power-profiles-daemon",
+        "custom/alsa",
+        "network",
+        "network#wlan",
+        "cpu",
+        "memory",
+        "disk",
+        "temperature",
+        "keyboard-state",
+        "custom/jobwatch",
+        "clock",
+        "tray"
+    ],
+    // Modules configuration
+    //"wlr/workspaces": {
+    // /* non-official protocol not supported by wayfire */
+    //"persistent-workspaces": {
+    //    "3": [], // Always show a workspace with name '3', on all outputs if it does not exists
+    //    "4": ["eDP-1"], // Always show a workspace with name '4', on output 'eDP-1' if it does not exists
+    //    "5": ["eDP-1", "DP-2"] // Always show a workspace with name '5', on outputs 'eDP-1' and 'DP-2' if it does not exists
+    //   }
+    //},
+    "wlr/taskbar": {
+        "spacing": 2,
+        "format": "{icon}",
+        "icon-size": 14,
+        "active-first": "true",
+        "on-click": "minimize-raise",
+        "on-click-left": "activate",
+        "on-click-right": "close",
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 2,
+    },
+    //"mpd": {
+    //    "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+    //    "format-disconnected": "Disconnected ",
+    //    "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+    //    "unknown-tag": "N/A",
+    //    "interval": 5,
+    //    "consume-icons": {
+    //        "on": " "
+    //    },
+    //    "random-icons": {
+    //        "off": "<span color=\"#f53c3c\"></span> ",
+    //        "on": " "
+    //    },
+    //    "repeat-icons": {
+    //        "on": " "
+    //    },
+    //    "single-icons": {
+    //        "on": "1 "
+    //    },
+    //    "state-icons": {
+    //        "paused": "",
+    //        "playing": ""
+    //    },
+    //    "tooltip-format": "MPD (connected)",
+    //    "tooltip-format-disconnected": "MPD (disconnected)"
+    //},
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 1,
+        "format": "{:%Y-%m-%d %H:%M:%OS}",
+    },
+    "keyboard-state": {
+        "device-path": "/dev/input/by-id/usb-Logitech_USB_Receiver-if02-event-mouse",
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": " ",
+            "unlocked": " ",
+        }
+    },
+    "cpu":{
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+    "temperature": {
+        "thermal-zone": 2,
+        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "battery#bat2": {
+        "bat": "BAT2"
+    },
+    "disk": {
+        "interval": 30,
+        "format": "{percentage_free}% free on {path}",
+        "path": "/"
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    "network": {
+        // "interface": "enp12s0", // (Optional) To force the use of this interface
+        "format": "{ifname}",
+	"family": "ipv4",
+        "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "NC ⚠",
+        "tooltip-format": "{ifname}",
+        "tooltip-format-ethernet": "{ifname} ",
+        "tooltip-format-disconnected": "Disconnected",
+    },
+    "network#wlan": {
+        "interface": "wlo1",
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "wlan: ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "custom/jobwatch": {
+        "format": "{}  {icon}",
+        "tooltip-format": "Click for start/stop",
+	"interval": 1,
+        "exec": "/usr/bin/textclock t",
+        "format-icons": ["▶", "⏹" ],
+        "on-click": "/usr/bin/textclock s",
+	"on-click-middle": "/usr/bin/textclock r",
+	"on-click-right": "/usr/bin/textclock m",
+	"on-scroll-up": "/usr/bin/textclock H",
+	"on-scroll-down": "/usr/bin/textclock h",
+    },
+    "custom/alsa": {
+        "format": "{} ",
+        "interval": 1,
+        "exec": "~/.config/waybar/scripts/alsa.sh",
+        //"scroll-step": 1, // %, can be a float
+        //"format-bluetooth": "{volume}% {icon} {format_source}",
+        //"format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "amixer set Speakers toggle",
+        "on-click-right": "gnome-alsamixer",
+        "on-scroll-up": "amixer set Master 2%+",
+        "on-scroll-down": "amixer set Master 2%-",
+    },
+    "custom/init": {
+        "exec": "cat /proc/1/comm",
+    },
+}
+

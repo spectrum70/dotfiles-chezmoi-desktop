@@ -1,0 +1,57 @@
+# .zprofile, sysghost not using pam systemd
+
+if [ ! -e /var/run/user/${UID} ]; then
+        sudo mkdir -p /var/run/user/${UID}
+        sudo chmod 744 /var/run/user/${UID}
+        sudo chown ${UID}:${UID} /var/run/user/${UID}
+fi
+
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_RUNTIME_DIR="/var/run/user/${UID}"
+
+export EDITOR=vim
+export GNUPGHOME="~/.gnupg"
+export SDL_AUDIODRIVER=pulseaudio
+
+# Theme: nothing set here.
+# Arc-dark, installed manually from https://github.com/jnsh/arc-theme.git
+# theme originally created by horst3180 byt unmaintained, so jnsh is
+# the right one, see Readme.md in case.
+# Keep bte this line
+export GTK_THEME=Arc-Dark
+
+pgrep -x "wayfire" > /dev/null
+if [[ $? == 0 ]] || [[ "$SSH_CLIENT" != "" ]] || [[ $TMUX ]]; then
+        return
+fi
+
+export LIBVA_DRIVER_NAME=radeonsi
+export TERM='xterm-256color'
+
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+gpgconf --launch gpg-agent
+gpg-connect-agent updatestartuptty /bye
+
+openrgb --size 1 --color 80ff80 > /dev/null &
+
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=Wayfire
+export XDG_CURRENT_DESKTOP=Wayfire
+
+export QT_QPA_PLATFORMTHEME=gtk2
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_BACKEND=wayland
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=0
+# export WLR_NO_HARDWARE_CURSORS=1
+
+rm -rf /tmp/dbus-*
+rm -rf /var/run/user/1000/bus
+rm -rf ~/.dbus/
+killall -u angelo dbus-daemon
+
+unset DBUS_SESSION_BUS_ADDRESS
+unset DBUS_SESSION_BUS_PID
+# exec fondamentale
+exec dbus-run-session /opt/wayfire/bin/startwayfire
+
+# other dbus connection executed in autostart, ~/.local/bin/wayfire-portals.sh

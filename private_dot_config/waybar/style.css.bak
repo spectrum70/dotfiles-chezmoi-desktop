@@ -1,0 +1,101 @@
+* {
+	/* `otf-font-awesome` is required to be installed for icons */
+	font-family: Consolas;
+	font-weight: bold;
+	font-size: 13px;
+	min-height: 0;
+}
+
+window#waybar {
+	background-color: rgba(0, 0, 0, 0);
+	border-bottom: 0px solid rgba(100, 114, 125, 0.5);
+	transition-property: background-color;
+	transition-duration: .5s;
+	padding: 0;
+	margin: 0;
+	color: #ffff00;
+}
+
+button {
+	/* Use box-shadow instead of border so the text isn't offset */
+	box-shadow: inset 1 -3px transparent;
+	/* Avoid rounded borders under each button name */
+	border-color: #808080;
+	margin: 1 1 1 1;
+	border-radius: 3;
+	color: #ffff00;
+}
+
+button:hover {
+	color: #afaf00;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#custom-media,
+#mode,
+#idle_inhibitor,
+#custom-alsa,
+#keyboard-state,
+#tray,
+#mpd {
+	border-radius: 2px;
+	margin: 1 2 2 1;
+	padding: 0 6px 0 6px;
+	background-color: #707070;
+}
+
+#mode {
+	background-color: #64727D;
+	border-bottom: 3px solid #ffffff;
+}
+
+#keyboard-state {
+	background-color: #808080;
+	margin: 1 2 2 1;
+	padding: 0 6px 2 6px;
+}
+
+#cpu > label,
+#memory > label,
+#disk > label,
+#temperature > label,
+#tray > label {
+	color: #ffff00;
+}
+
+#tray > label {
+	color: #a0a0a0;
+}
+
+#clock > label {
+	color: #ffff00;
+}
+
+#idle_inhibitor.activated {
+	background-color: #ecf0f1;
+	color: #2d3436;
+}
+
+#language {
+	background: #00b093;
+	color: #740864;
+	padding: 0 5px;
+	margin: 0 5px;
+	min-width: 16px;
+}
+
+#scratchpad {
+	background: rgba(0, 0, 0, 0.2);
+}
+
+#scratchpad.empty {
+	background-color: transparent;
+}

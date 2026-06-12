@@ -1,0 +1,72 @@
+[sendemail]
+	from = Angelo Dureghello <angelo@kernel-space.org>
+	smtpEncryption = tls
+	smtpServer = mail.kernel-space.org
+	smtpUser = angelo@kernel-space.org
+	smtpServerPort = 587
+	smtppass = valeria
+	smtpsslcertpath =
+
+[user]
+	name = Angelo Dureghello
+	email = angelo@kernel-space.org
+	signingkey = 703CDFAD8B573EB00850E38366D1CB9419AF3953
+
+[color]
+	ui = auto
+
+[color "branch"]
+	current = yellow bold
+	local = green bold
+	remote = cyan bold
+
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold
+	old = red bold
+	new = green bold
+	whitespace = red reverse
+
+[color "status"]
+	added = green bold
+	changed = yellow bold
+	untracked = red bold
+[core]
+	editor = nano
+	autocrlf = input
+
+[diff]
+	tool = meld
+
+[alias]
+	squash = "!f(){ git reset --soft HEAD~${1} && git commit --edit -m\"$(git log --format=%B --reverse HEAD..HEAD@{1})\"; };f"
+	work = log --pretty=format:\"%h%x09%an%x09%ad%x09%s\"
+
+[rerere]
+	enabled = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[http]
+	version = HTTP/2
+	postBuffer = 157286400
+	followRedirects = true
+
+[includeIf "onbranch:**/bl/**"]
+        path = ~/.gitconfig.baylibre.inc
+
+[includeIf "gitdir:/home/angelo/dev-baylibre/linux-adi/"]
+	path = ~/.gitconfig.baylibre.inc
+
+[includeIf "gitdir:/home/angelo/dev-baylibre/linux.git/"]
+	path = ~/.gitconfig.baylibre.inc
+
+[includeIf "gitdir:/home/angelo/dev-baylibre/linux-iio/"]
+	path = ~/.gitconfig.baylibre.inc
+
+[init]
+	defaultBranch = main
